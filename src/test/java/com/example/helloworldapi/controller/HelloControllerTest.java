@@ -43,11 +43,11 @@ class HelloControllerTest {
     }
 
     @Test
-    void greet_withOnlyWhitespace_returnsEmptyNameGreeting() throws Exception {
+    void greet_withOnlyWhitespace_returnsDefaultGreeting() throws Exception {
         mockMvc.perform(get("/").param("name", "    "))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType("application/json"))
-                .andExpect(jsonPath("$.message").value("Hello !"));
+                .andExpect(jsonPath("$.message").value("Hello World!"));
     }
 
     @Test
@@ -59,10 +59,10 @@ class HelloControllerTest {
     }
 
     @Test
-    void greet_withEmptyString_returnsEmptyNameGreeting() throws Exception {
+    void greet_withEmptyString_returnsDefaultGreeting() throws Exception {
         mockMvc.perform(get("/").param("name", ""))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType("application/json"))
-                .andExpect(jsonPath("$.message").value("Hello !"));
+                .andExpect(jsonPath("$.message").value("Hello World!"));
     }
 }

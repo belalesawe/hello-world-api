@@ -9,10 +9,9 @@ public class HelloController {
 
     @GetMapping("/")
     public HelloResponse greet(@RequestParam(name = "name", required = false) String name) {
-        // Replicate Flask's behavior: get('name', 'World').strip()
-        // If name is null (parameter not provided), use 'World'
-        // If name is provided, trim it
-        String greetingName = (name == null) ? "World" : name.strip();
+        // Per specification: if name is null or blank after trimming, use 'World'
+        // Otherwise, use the trimmed name
+        String greetingName = (name == null || name.strip().isEmpty()) ? "World" : name.strip();
 
         String message = String.format("Hello %s!", greetingName);
         return new HelloResponse(message);

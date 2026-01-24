@@ -54,11 +54,11 @@ class HelloWorldApiIntegrationTest {
     }
 
     @Test
-    void greet_withOnlyWhitespace_returnsEmptyNameGreeting() {
+    void greet_withOnlyWhitespace_returnsDefaultGreeting() {
         // Pass literal whitespace - Spring will URL-encode it properly
         ResponseEntity<Map> response = restTemplate.getForEntity("/?name={name}", Map.class, "    ");
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-        assertThat(response.getBody()).containsEntry("message", "Hello !");
+        assertThat(response.getBody()).containsEntry("message", "Hello World!");
     }
 }
