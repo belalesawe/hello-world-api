@@ -57,8 +57,10 @@ class ApplicationConfigurationTest {
 
     /**
      * Test verifying default port behavior.
+     * Uses NONE webEnvironment to avoid starting the server, allowing us to verify
+     * the property resolution without actually binding to a port.
      */
-    @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+    @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
     static class DefaultPortTest {
 
         @Autowired
@@ -67,10 +69,9 @@ class ApplicationConfigurationTest {
         @Test
         void serverPort_defaultsTo3000WhenNotSet() {
             // The application.properties defines: server.port=${SERVER_PORT:3000}
-            // In test environment with RANDOM_PORT, we can't test the actual port,
-            // but we can verify the property is properly configured
+            // When SERVER_PORT env var is not set, it should resolve to the default value of 3000
             String portProperty = environment.getProperty("server.port");
-            assertThat(portProperty).isNotNull();
+            assertThat(portProperty).isEqualTo("3000");
         }
     }
 }
