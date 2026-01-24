@@ -11,8 +11,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Test to verify custom port configuration when SERVER_PORT is set.
  * Uses @TestPropertySource to simulate the SERVER_PORT environment variable.
+ * Uses NONE environment to avoid port binding conflicts during parallel test execution.
  */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
 @TestPropertySource(properties = "SERVER_PORT=4000")
 class CustomPortConfigurationTest {
 

@@ -10,8 +10,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Test to verify default port configuration (3000) when SERVER_PORT is not set.
  * This test runs without any custom property source, relying on the default application.properties.
+ * Uses NONE environment to avoid port binding conflicts during parallel test execution.
  */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
 class DefaultPortConfigurationTest {
 
     @Autowired
