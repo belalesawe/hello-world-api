@@ -1,16 +1,15 @@
 package com.example.helloworldapi.controller;
 
+import com.example.helloworldapi.dto.HelloResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.Map;
 
 @RestController
 public class HelloController {
 
     @GetMapping("/")
-    public Map<String, String> hello(@RequestParam(name = "name", required = false) String name) {
+    public HelloResponse hello(@RequestParam(name = "name", required = false) String name) {
         String greetingName = name;
 
         if (greetingName != null) {
@@ -22,6 +21,6 @@ public class HelloController {
         }
 
         String message = "Hello " + greetingName + "!";
-        return Map.of("message", message);
+        return new HelloResponse(message);
     }
 }
